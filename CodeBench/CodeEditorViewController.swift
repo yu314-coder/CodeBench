@@ -447,7 +447,7 @@ final class CodeEditorViewController: UIViewController {
     private let editorFileNameLabel = UILabel()
     // Faint path breadcrumb on the right side of the editor header.
     // Reads as "Workspace / parent / src" — a quiet locator hint.
-    // Added during the Claude Design merge to balance the header bar
+    // Added during the redesign merge to balance the header bar
     // (file pill on the leading edge was previously paired with empty
     // space on the trailing edge).
     private let breadcrumbLabel = UILabel()
@@ -790,7 +790,7 @@ final class CodeEditorViewController: UIViewController {
     private let terminalStatusLabel = UILabel()
     private let terminalSpinner = UIActivityIndicatorView(style: .medium)
     private let terminalClearButton = UIButton(type: .system)
-    // Claude Design slim-strip terminal title components. Replace the
+    // The redesign slim-strip terminal title components. Replace the
     // legacy Mac-Terminal traffic lights + centered title with a single
     // 26pt informational row: [● dot] interpreter-lab · zsh · 80×24 · 1 session  …  [path] [⌄]
     private let termWorkspaceDot       = UIView()
@@ -1815,7 +1815,7 @@ final class CodeEditorViewController: UIViewController {
         languageControl.selectedSegmentIndex = 0
         languageControl.isHidden = true
 
-        // Run button — emerald GRADIENT capsule per the Claude Design
+        // Run button — emerald GRADIENT capsule per the redesign
         // source (styles/editor.css → .ed-btn.run). Specifics ported
         // 1:1 from the design CSS so the on-device look matches the
         // mockup the user reviewed:
@@ -1852,7 +1852,7 @@ final class CodeEditorViewController: UIViewController {
         // Plus pointer interaction for trackpad users.
         func styleSecondary(_ button: UIButton, title: String?, icon: String, color: UIColor) {
             // Ghost-style: no background, just icon + label in a
-            // muted-but-readable tint. The Claude Design merge demoted
+            // muted-but-readable tint. The redesign merge demoted
             // these so Run pops as the only filled-capsule on the
             // toolbar; previously every button competed for attention.
             var cfg = UIButton.Configuration.plain()
@@ -1952,7 +1952,7 @@ final class CodeEditorViewController: UIViewController {
 
         // Toolbar groups: [Run] · [file actions: Open · Clear] · spacer ·
         // [right-side utilities: Preload · LaTeX · Manim] · [status tail:
-        // Ln Col · UTF-8 · ● Ready]. The Claude Design pass folded the
+        // Ln Col · UTF-8 · ● Ready]. The redesign pass folded the
         // legacy 22pt status strip into the toolbar tail so the editor
         // body gets that vertical space back. Hairline dividers
         // separate logical groups (Mail.app / Maps.app idiom).
@@ -2047,7 +2047,7 @@ final class CodeEditorViewController: UIViewController {
     }
 
     /// One-time configuration of the status-tail labels (cursor /
-    /// encoding / state dot + label) that the Claude Design merge
+    /// encoding / state dot + label) that the redesign merge
     /// moved from the bottom status bar into the toolbar's right side.
     /// The labels are property-level UIViews so other code paths that
     /// poke their `.text` (loadFile, monacoView.onCursorChanged,
@@ -2331,7 +2331,7 @@ final class CodeEditorViewController: UIViewController {
             // Language pill — sits immediately to the right of the file
             // tab pill (Xcode-style). The right side of the header is
             // now occupied by the breadcrumb + AI Assist chip per the
-            // Claude Design merge, so the header is balanced.
+            // The redesign merge, so the header is balanced.
             langPill.leadingAnchor.constraint(equalTo: fileTabPill.trailingAnchor, constant: 8),
             langPill.centerYAnchor.constraint(equalTo: editorHeaderBar.centerYAnchor),
             langPill.heightAnchor.constraint(equalToConstant: 18),
@@ -3210,7 +3210,7 @@ final class CodeEditorViewController: UIViewController {
     /// Toggle the entire empty-state group (placeholder text + play
     /// circle + grid overlay + bottom meta line) in lockstep. Called
     /// in place of the legacy `outputPlaceholderLabel.isHidden = …`
-    /// since the Claude Design merge added sibling components that
+    /// since the redesign merge added sibling components that
     /// should appear/disappear together.
     private func setOutputEmptyStateHidden(_ hidden: Bool) {
         outputPlaceholderLabel.isHidden = hidden
@@ -3373,7 +3373,7 @@ final class CodeEditorViewController: UIViewController {
         terminalDragHandle.backgroundColor = EditorTheme.gutterText.withAlphaComponent(0.3)
         terminalDragHandle.layer.cornerRadius = 2
 
-        // Title bar — Claude Design slim 22pt strip. Design CSS .ed-term-head:
+        // Title bar — the redesign slim 22pt strip. Design CSS .ed-term-head:
         //   bg     #0c0c13 (a touch darker than gutterBg so it reads as
         //          a separator from the editor body above)
         //   border bottom 1px rgba(255,255,255,0.03)
@@ -3510,7 +3510,7 @@ final class CodeEditorViewController: UIViewController {
         statusCluster.spacing = 5
         statusCluster.alignment = .center
 
-        // Claude Design slim-strip terminal title — replaces the
+        // The redesign slim-strip terminal title — replaces the
         // Mac-Terminal "traffic lights + centered title" look. The new
         // strip reads as one informational line:
         //   [● workspace] [interpreter-lab] [· zsh · 80×24] [· 2 sessions] ... [~/src] [⌄]  [stop][copy][clear]
@@ -3781,7 +3781,7 @@ final class CodeEditorViewController: UIViewController {
             terminalStatusDot.widthAnchor.constraint(equalToConstant: 8),
             terminalStatusDot.heightAnchor.constraint(equalToConstant: 8),
 
-            // ── Slim Claude Design strip ──
+            // ── Slim redesign strip ──
             termWorkspaceDot.widthAnchor.constraint(equalToConstant: 7),
             termWorkspaceDot.heightAnchor.constraint(equalToConstant: 7),
 

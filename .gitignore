@@ -48,3 +48,8 @@ _vendor/
 # Backup files
 *.bak
 *.bak.*
+
+# The maintainer's own release and test scripts stay local.
+/push_*.sh
+/scripts/asc_status.py
+/scripts/test_all_libs.py

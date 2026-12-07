@@ -4064,8 +4064,8 @@ final class GameViewController: UIViewController {
         view.addSubview(sidebarScrim)
         sidebarScrim.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(toggleSidebarVisibility)))
 
-        // Drawer floats on top of the scrim. Slim sidebar — 64pt per Claude
-        // Design styles.css `.canvas { grid-template-columns: 64px 1fr }`.
+        // Drawer floats on top of the scrim. Slim sidebar — 64pt per the
+        // redesign styles.css `.canvas { grid-template-columns: 64px 1fr }`.
         view.addSubview(sidebarView)
         sidebarWidthConstraint = sidebarView.widthAnchor.constraint(equalToConstant: sidebarRailWidth)
         sidebarWidthConstraint?.isActive = true
@@ -4520,7 +4520,7 @@ final class GameViewController: UIViewController {
 
     @discardableResult
     private func buildSidebarSection() -> UIView {
-        // Slim 64pt navigation rail per Claude Design.
+        // Slim 64pt navigation rail per the redesign.
         // Layout, top to bottom:
         //   1. CB workspace badge (34×34, indigo→violet gradient)
         //   2. 5 nav items stacked (56pt each, icon + small label)
@@ -4681,7 +4681,7 @@ final class GameViewController: UIViewController {
         // 5 nav items, each: tinted icon disc + label, with selection
         // shown via a left-edge stripe + tinted background + brighter
         // text.
-        // SF Symbols matching the Claude Design `icons.jsx` glyphs.
+        // SF Symbols matching the redesign `icons.jsx` glyphs.
         // (House, code-brackets, grid-3x3, gauge, gear). Per-item tint
         // is ignored by applySidebarNavStyle now (single violet active),
         // kept as a parameter for signature compatibility.
@@ -4716,7 +4716,7 @@ final class GameViewController: UIViewController {
     private func configureSidebarNavButton(_ button: UIButton, title: String,
                                             icon: String, tint: UIColor,
                                             tag: Int, selector: Selector) {
-        // Claude Design `.sb-item`: 56pt tall, icon-above-label,
+        // The redesign `.sb-item`: 56pt tall, icon-above-label,
         // vertical centered. Active state: violet tint (NOT the per-
         // item color), rgba(168,85,247,0.08) bg, plus a 2.5pt violet
         // accent stripe pinned to the LEFT edge of the sidebar with a
@@ -8797,7 +8797,7 @@ Output format rules:
         return row
     }
 
-    // MARK: - Inline Thinking (modern ChatGPT/Claude style)
+    // MARK: - Inline Thinking (modern chat style)
 
     private func startInlineThinking() {
         stopInlineThinking()

@@ -624,7 +624,7 @@ final class LineBuffer {
     /// AI mode — set when the user enters the `ai` REPL. Changes Tab
     /// behaviour (slash commands instead of shell builtins) and
     /// shows a floating command palette when `/` is typed, matching
-    /// the UX of Claude Code / Cursor / Warp: instant appearance on
+    /// the UX of modern terminal apps: instant appearance on
     /// `/`, real-time filter as the user keeps typing, arrow-key
     /// navigation, Tab/Enter to select, Esc to dismiss.
     private var _isAIMode = false
